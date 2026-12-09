@@ -23,7 +23,7 @@ This page walks through Ellie's need, how the top-down model came together, the 
 
 To understand exactly the problem at hand, we must first understand how Ellie currently does it.
 
-Right now, Ellie holds the probe against her hand using tape. While tape does technically work, it comes with two main problems. The first is that the probe shifts over time, especially when she applies pressure to the patient. The second is that tape looks makeshift. Ellie even joked about having to reassure patients that she knew what she was doing.
+Right now, Ellie holds the probe against her hand using tape. While tape does technically work, it comes with two main problems. The first is that the probe shifts over time, especially when she applies pressure to the patient. The second is that tape looks makeshift.
 
 So, the goal was a holder that keeps the probe from moving under pressure, fits both the slim and large probe, and actually looks like a professional piece of equipment.
 
@@ -50,11 +50,13 @@ The second C holds the probe, and its geometry was driven by the probe models. B
 
 The key observation was that both handles get wider moving from the cable end toward the head. Instead of designing two separate holders, I took advantage of this and treated the holder almost like a sock or a cup. The cavity tapers from 40 mm wide at the palm side down to 28 mm at the wrist side, so the further the probe is pushed in, the tighter it gets. When Ellie presses the probe against a patient, the force pushes it deeper into the taper, which actually makes the grip stronger rather than weaker.
 
+The gap along the top of the holder also plays a big role. Because the TPU is flexible and the top is left open, the two sides of the holder can be pulled apart to fit the probe in, and once they are let go, the TPU springs back and clamps down on the probe. The holder is also open at the back, so the probe's wire can come straight out from behind instead of being pinched or bent inside the holder.
+
 Other key features of the holder:
 
 - 22 mm cavity height
 - 3 mm TPU walls with a 6 mm floor
-- A 16 mm slot along the top so the probe cable can drop in
+- A 16 mm gap along the top for clamping and for the probe cable
 - Two M3 clearance holes in the floor, spaced 24 mm apart
 
 ### Joining the Two Parts
@@ -67,13 +69,15 @@ The two C's are held together with two M3 × 16 mm bolts. The bolts go in from t
 
 ## Why This Design?
 
-One would think that fitting two different probe sizes would require some sort of adjustable clamp or multiple inserts. However, this was proven to not necessarily be the case.
+I initially thought that fitting two different probe sizes would require some sort of adjustable clamp or multiple inserts. However, this was proven to not necessarily be the case.
 
-By pairing a rigid PLA base with a flexible TPU holder, each material does the job it's best at. The PLA keeps the overall shape and gives the bolts something solid to grab onto, while the TPU flexes and bends just enough to grip whichever probe is pushed into it. This is the same rigid plus flexible pairing I used in my [needle-nose pliers](/portfolio/Pliers/), and it's common in 3D-printed orthoses as well, where PLA inserts are used to stiffen TPU orthoses in areas like the wrist ([Journal of Manufacturing and Materials Processing](https://mdpi.com/2504-4494/8/1/29)).
+A lot of the inspiration for this design came from my [needle-nose pliers](/portfolio/Pliers/) project. In the pliers, a rigid PLA body handled the load while a flexible TPU spring did the bending, and I wanted to bring that same idea over here. By pairing a rigid PLA base with a flexible TPU holder, each material does the job it's best at. The PLA keeps the overall shape and gives the bolts something solid to grab onto, while the TPU flexes and bends just enough to grip whichever probe is pushed into it. This rigid plus flexible pairing is also common in 3D-printed orthoses, where PLA inserts are used to stiffen TPU orthoses in areas like the wrist ([Journal of Manufacturing and Materials Processing](https://mdpi.com/2504-4494/8/1/29)).
 
 ## Testing
 
 I tested the printed holder on the plaster model of Ellie's hand with both probes.
+
+Note: The final design is meant to be held on with the 22 mm silicone strap threaded through the slots in the arm support. The strap is not shown in the photos below, since for testing I just had her hold the holder in place against the hand model.
 
 ![Probe holder mounted on the plaster hand model](/assets/img/probeholder1.jpeg)
 
@@ -92,10 +96,9 @@ That being said, Ellie's feedback pointed out a couple of things I hadn't consid
 
 If I had more time, these are the changes I would make:
 
-- Move the mount forward. Re-scan or re-reference the model so the arm support wraps around the end of her fist rather than the wrist, giving her a better range of motion.
+- Move the mount forward. Reference the model so the arm support wraps around the end of her fist rather than the wrist, giving her a better range of motion.
 - Add stiff rotation. Replace the fixed bolted joint with a two-axis joint that has some friction built in, so the probe can be angled but still holds its position.
 - Bolt length. The M3 × 16 mm bolts stick up slightly past the nut inside the holder. A shorter bolt, or a thicker floor, would keep the bolt end completely away from the probe.
-- Print quality. The TPU print came out with some stringing along the edges. Slowing the print down and drying the filament beforehand would give a cleaner, more professional finish.
 
 ## Material Choice
 
@@ -115,7 +118,7 @@ Since the holder sits directly on Ellie's skin and has to be wiped down between 
 | Holder cavity width (palm / wrist end) | 40 mm / 28 mm |
 | Holder cavity height | 22 mm |
 | Holder wall / floor thickness | 3 mm / 6 mm |
-| Cable slot width | 16 mm |
+| Top gap width | 16 mm |
 | Fasteners | 2 × M3 × 16 mm bolts + 2 × M3 nuts |
 | Number of printed parts | 2 (PLA arm support + TPU probe holder) |
 
@@ -123,10 +126,13 @@ Since the holder sits directly on Ellie's skin and has to be wiped down between 
 
 | Setting | Arm Support | Probe Holder |
 | --- | --- | --- |
-| Material | PLA (white) | TPU (black) |
-| Print settings | Lab default | Lab default |
-| Supports | Off | Off |
-| Orientation | Standing on one C-shaped end | Lying on its wide open face |
+| Material | PLA | 95A TPU |
+| Layer height | 0.3 mm | 0.2 mm |
+| Infill | 15% Gyroid pattern | 25% Gyroid pattern |
+| Print speed | 80 mm/s | 45 mm/s |
+| Nozzle temperature | 215 °C | 230 °C |
+| Bed temperature | 65 °C | 60 °C |
+| Supports | On | On |
 
 ## CAD Model
 
