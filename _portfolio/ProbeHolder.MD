@@ -63,13 +63,22 @@ Other key features of the holder:
 
 The two C's are held together with two M3 × 16 mm bolts. The bolts go in from the bottom, through the PLA pad, and come out through the floor of the TPU holder, where an M3 nut sits on top. Since the holder was modeled in position on top of the pad, I used an as-built rigid joint to lock the two components together in the assembly.
 
-![CAD model of the full assembly](/assets/img/probeholder-cad-iso.jpg)
-![Top view showing the M3 nuts inside the holder](/assets/img/probeholder-cad-top.jpg)
-![Bottom view showing the M3 bolt heads and strap slots](/assets/img/probeholder-cad-bottom.jpg)
+### Assembly Instructions
+
+1. Push two M3 × 16 mm bolts up from the bottom of the PLA arm support, through the holes in the flat pad.
+2. Set the TPU probe holder on top of the pad so the bolts come up through the two holes in its floor.
+3. Thread an M3 nut onto each bolt inside the holder and tighten until the holder no longer shifts on the pad.
+4. Thread the 22 mm silicone band through the two slots on the arm support.
+5. Slide the arm support onto the arm and tighten the band.
+6. Pull the two sides of the TPU holder apart, push the probe in from the palm side until it is snug, then let go. The probe's cable comes out the back.
+
+{% include figure image_path="/assets/img/probeholder-cad-iso.jpg" alt="CAD model of the full assembly" %}
+{% include figure image_path="/assets/img/probeholder-cad-top.jpg" alt="Top view showing the M3 nuts inside the holder" %}
+{% include figure image_path="/assets/img/probeholder-cad-bottom.jpg" alt="Bottom view showing the M3 bolt heads and strap slots" %}
 
 ## Why This Design?
 
-I initially thought that fitting two different probe sizes would require some sort of adjustable clamp or multiple inserts. However, this was proven to not necessarily be the case.
+I initially thought that fitting two different probe sizes would require some sort of adjustable clamp or multiple inserts. However, that turned out not to be the case.
 
 A lot of the inspiration for this design came from my [needle-nose pliers](/portfolio/Pliers/) project. In the pliers, a rigid PLA body handled the load while a flexible TPU spring did the bending, and I wanted to bring that same idea over here. By pairing a rigid PLA base with a flexible TPU holder, each material does the job it's best at. The PLA keeps the overall shape and gives the bolts something solid to grab onto, while the TPU flexes and bends just enough to grip whichever probe is pushed into it. This rigid plus flexible pairing is also common in 3D-printed orthoses, where PLA inserts are used to stiffen TPU orthoses in areas like the wrist ([Journal of Manufacturing and Materials Processing](https://mdpi.com/2504-4494/8/1/29)).
 
@@ -77,26 +86,26 @@ A lot of the inspiration for this design came from my [needle-nose pliers](/port
 
 I tested the printed holder on the plaster model of Ellie's hand with both probes.
 
-Note: The final design is meant to be held on with the 22 mm silicone strap threaded through the slots in the arm support. The strap is not shown in the photos below, since for testing I just had her hold the holder in place against the hand model.
+Note: The final design is meant to be held on with the 22 mm silicone strap threaded through the slots in the arm support. The strap is not shown in the photos below, since for testing I just had her hold the holder in place against the hand model. I also did not get a photo with a probe sitting in the holder, so the photos below only show the holder mounted on the hand model.
 
-![Probe holder mounted on the plaster hand model](/assets/img/probeholder1.jpeg)
+{% include figure image_path="/assets/img/probeholder1.jpeg" alt="Probe holder mounted on the plaster hand model" %}
 
 Overall, the holder fit really well on the arm, and the arm support sat comfortably along the curve of the wrist. The probes also fit really well, and this mostly came down to the TPU. Because the TPU is flexible and bendable, the walls were able to open up slightly for the larger probe and still squeeze tight around the slim one, so both stayed in place.
 
-![Top view of the holder showing the bolt and cable slot](/assets/img/probeholder2.jpeg)
+{% include figure image_path="/assets/img/probeholder2.jpeg" alt="Top view of the holder showing the bolt and cable slot" %}
 
 That being said, Ellie's feedback pointed out a couple of things I hadn't considered:
 
 - Placement. Even though the holder fits well on the wrist, she would ideally want it to sit further forward on the end of her fist. Having it on the wrist limits her range of motion, while having it on her hand would let her move more freely.
 - Rotation. For future iterations, she would like the probe on top to have two degrees of movement so she can rotate it. However, the rotation should be stiff, so the probe stays where she puts it instead of flopping around.
 
-![Front view of the holder on the hand model](/assets/img/probeholder3.jpeg)
+{% include figure image_path="/assets/img/probeholder3.jpeg" alt="Front view of the holder on the hand model" %}
 
 ## Limitations
 
 If I had more time, these are the changes I would make:
 
-- Move the mount forward. Reference the model so the arm support wraps around the end of her fist rather than the wrist, giving her a better range of motion.
+- Move the mount forward. Re-reference the model so the arm support wraps around the end of her fist rather than the wrist, giving her a better range of motion.
 - Add stiff rotation. Replace the fixed bolted joint with a two-axis joint that has some friction built in, so the probe can be angled but still holds its position.
 - Bolt length. The M3 × 16 mm bolts stick up slightly past the nut inside the holder. A shorter bolt, or a thicker floor, would keep the bolt end completely away from the probe.
 
@@ -133,7 +142,6 @@ Since the holder sits directly on Ellie's skin and has to be wiped down between 
 | Nozzle temperature | 215 °C | 230 °C |
 | Bed temperature | 65 °C | 60 °C |
 | Supports | On | On |
-
 ## CAD Model
 
 <iframe
