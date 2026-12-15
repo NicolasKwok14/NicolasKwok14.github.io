@@ -142,6 +142,7 @@ Since the holder sits directly on Ellie's skin and has to be wiped down between 
 | Nozzle temperature | 215 °C | 230 °C |
 | Bed temperature | 65 °C | 60 °C |
 | Supports | On | On |
+
 ## CAD Model
 
 <iframe
