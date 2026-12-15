@@ -31,7 +31,7 @@ So, the goal was a holder that keeps the probe from moving under pressure, fits 
 
 Rather than designing each part on its own and hoping it fits, a top-down model starts from the things the part has to fit around. I started by importing and grounding the 3D scan of Ellie's arm, then brought in the slim and large probe models. Every part of the holder was built in context relative to these references.
 
-The design is made up of two custom components, which I like to think of as two C's connected back to back:
+The design is made up of two custom components, which I like to think of as two C's connected back to back.
 
 ### The Arm Support (PLA)
 
@@ -48,9 +48,9 @@ A flat 30 mm × 60 mm pad sits on top of the C, which gives the second part a fl
 
 The second C holds the probe, and its geometry was driven by the probe models. Before modeling anything, I measured the cross-section of both probe handles. The large probe measured roughly 44 mm × 22 mm at its widest, while the slim probe measured roughly 36 mm × 24 mm.
 
-The key observation was that both handles get wider moving from the cable end toward the head. Instead of designing two separate holders, I took advantage of this and treated the holder almost like a sock or a cup. The cavity tapers from 40 mm wide at the palm side down to 28 mm at the wrist side, so the further the probe is pushed in, the tighter it gets. When Ellie presses the probe against a patient, the force pushes it deeper into the taper, which actually makes the grip stronger rather than weaker.
+The key observation I made was that both handles get wider moving from the cable end toward the head. Instead of designing two separate holders, I took advantage of this and treated the holder almost like a sock or a cup. The cavity tapers from 40 mm wide at the palm side down to 28 mm at the wrist side, so the further the probe is pushed in, the tighter it gets. When Ellie presses the probe against a patient, the force pushes it deeper into the taper, which actually makes the grip stronger rather than weaker.
 
-The gap along the top of the holder also plays a big role. Because the TPU is flexible and the top is left open, the two sides of the holder can be pulled apart to fit the probe in, and once they are let go, the TPU springs back and clamps down on the probe. The holder is also open at the back, so the probe's wire can come straight out from behind instead of being pinched or bent inside the holder.
+Mid way through designing, I also realized it would be best to leave a gap along the top of the holder. Because the TPU is flexible and the top is left open, the two sides of the holder can be pulled apart to fit the probe in, and once they are let go, the TPU springs back and clamps down on the probe. The holder is also open at the back, so the probe's wire can come straight out from behind.
 
 Other key features of the holder:
 
@@ -61,7 +61,7 @@ Other key features of the holder:
 
 ### Joining the Two Parts
 
-The two C's are held together with two M3 × 16 mm bolts. The bolts go in from the bottom, through the PLA pad, and come out through the floor of the TPU holder, where an M3 nut sits on top. Since the holder was modeled in position on top of the pad, I used an as-built rigid joint to lock the two components together in the assembly.
+The two C's are held together with two M3 × 16 mm bolts. The bolts go in from the bottom, through the PLA pad, and come out through the floor of the TPU holder, where an M3 nut sits on top. Since the holder was modeled in position on top of the pad, I used a rigid joint to lock the two components together in the assembly.
 
 ### Assembly Instructions
 
@@ -86,7 +86,7 @@ A lot of the inspiration for this design came from my [needle-nose pliers](/port
 
 I tested the printed holder on the plaster model of Ellie's hand with both probes.
 
-Note: The final design is meant to be held on with the 22 mm silicone strap threaded through the slots in the arm support. The strap is not shown in the photos below, since for testing I just had her hold the holder in place against the hand model. I also did not get a photo with a probe sitting in the holder, so the photos below only show the holder mounted on the hand model.
+Note: The final design is meant to be held on with the 22 mm silicone strap threaded through the slots in the arm support. The strap is not shown in the photos below (I got the photos after testing). I also did not get a photo with a probe sitting in the holder, so the photos below only show the holder mounted on the hand model.
 
 {% include figure image_path="/assets/img/probeholder1.jpeg" alt="Probe holder mounted on the plaster hand model" %}
 
@@ -94,7 +94,7 @@ Overall, the holder fit really well on the arm, and the arm support sat comforta
 
 {% include figure image_path="/assets/img/probeholder2.jpeg" alt="Top view of the holder showing the bolt and cable slot" %}
 
-That being said, Ellie's feedback pointed out a couple of things I hadn't considered:
+That being said, Ellie's feedback pointed out a couple improvements that could be made:
 
 - Placement. Even though the holder fits well on the wrist, she would ideally want it to sit further forward on the end of her fist. Having it on the wrist limits her range of motion, while having it on her hand would let her move more freely.
 - Rotation. For future iterations, she would like the probe on top to have two degrees of movement so she can rotate it. However, the rotation should be stiff, so the probe stays where she puts it instead of flopping around.
@@ -113,8 +113,8 @@ If I had more time, these are the changes I would make:
 
 Since the holder sits directly on Ellie's skin and has to be wiped down between patients, the material choice mattered just as much as the geometry.
 
-- PLA (arm support). PLA has been studied as a material for 3D-printed protective masks that needed to be disinfected repeatedly, and common disinfectants like ethanol, 70% isopropanol, and a hypochlorite-based disinfectant did not cause major changes to the PLA surface ([PeerJ](https://peerj.com/articles/10259)).
-- TPU (probe holder). TPU is widely used for orthoses and prostheses because it is flexible, comfortable against the skin, and easy to clean. Certain TPU grades have also been tested as noncytotoxic and nonirritating for devices with long-term skin contact ([Digital Engineering 24/7](https://www.digitalengineering247.com/article/essentium-and-vorum-advance-biocompatible-3d-printing/Additive-Manufacturing)).
+- PLA (arm support). PLA has been studied as a material for 3D-printed protective masks that needed to be disinfected. Common disinfectants like ethanol, 70% isopropanol, and a hypochlorite-based disinfectant did not cause major changes to the PLA surface ([PeerJ](https://peerj.com/articles/10259)).
+- TPU (probe holder). TPU is widely used for prostheses because it is flexible, comfortable against the skin, and also easy to clean. Certain TPU grades have also been tested as noncytotoxic and nonirritating for devices with long term skin contact ([Digital Engineering 24/7](https://www.digitalengineering247.com/article/essentium-and-vorum-advance-biocompatible-3d-printing/Additive-Manufacturing)).
 
 ## Specifications
 
