@@ -15,27 +15,25 @@ gallery:
 
 ## Overview
 
-I was given the task of designing and 3D printing an ultrasound probe holder for Ellie, an ER nurse. However, the holder came with a few specifications: it must fit both of her probe sizes, sit close to her palm, hold up to germicidal wipes, and be safe for skin contact. On top of that, the whole thing had to be modeled using a top-down approach, where the geometry is driven directly by a 3D scan of Ellie's arm and the probe models themselves.
-
-This page walks through Ellie's need, how the top-down model came together, the design choices behind the two parts, what I observed during testing, and what I would change for the next iteration.
+I was given the task of designing and 3D printing an ultrasound probe holder for Ellie, an ER nurse. However, the holder came with a few specifications. It must fit both of her probe sizes, sit close to her palm, hold up to germicidal wipes, and be safe for skin contact. In addition, the whole thing had to be modeled using a top-down approach, which is when the geometry is driven directly by a 3D scan of Ellie's arm and the probe models themselves.
 
 ## Ellie's Need
 
-To understand exactly the problem at hand, we must first understand how Ellie currently does it.
+To understand the problem at hand, we must first understand how Ellie currently does it.
 
-Right now, Ellie holds the probe against her hand using tape. While tape does technically work, it comes with two main problems. The first is that the probe shifts over time, especially when she applies pressure to the patient. The second is that tape looks makeshift.
+Currently, Ellie holds the probe against her hand using tape. Although tape technically does work, it comes with two main problems. The first problem is that the probe shifts over time, especially when she applies pressure to the patient. The second problem is that tape looks makeshift.
 
 So, the goal was a holder that keeps the probe from moving under pressure, fits both the slim and large probe, and actually looks like a professional piece of equipment.
 
 ## Top-Down Modeling
 
-Rather than designing each part on its own and hoping it fits, a top-down model starts from the things the part has to fit around. I started by importing and grounding the 3D scan of Ellie's arm, then brought in the slim and large probe models. Every part of the holder was built in context relative to these references.
+Rather than designing each part on its own and hoping it fits, a top-down model starts from the things the part has to fit around. Firstly, I started by importing and grounding the 3D scan of Ellie's arm, then brought in the slim and large probe models. Every part of the holder was built in context relative to these references.
 
 The design is made up of two custom components, which I like to think of as two C's connected back to back.
 
 ### The Arm Support (PLA)
 
-The first C wraps around Ellie's arm. Its curved profile was offset directly from the arm scan, so the inner surface follows the actual shape of her arm instead of a generic circle. I set this up with user parameters so the fit could be adjusted without redrawing anything:
+The first C wraps around Ellie's arm. It is a curved profile  offset directly from the arm scan, so the inner surface follows the actual shape of her arm instead of a generic circle. I set this up with user parameters so the fit could be adjusted without redrawing anything. It has the following properties.
 
 - 2 mm padding thickness
 - 0.5 mm clearance
@@ -46,9 +44,9 @@ A flat 30 mm × 60 mm pad sits on top of the C, which gives the second part a fl
 
 ### The Probe Holder (TPU)
 
-The second C holds the probe, and its geometry was driven by the probe models. Before modeling anything, I measured the cross-section of both probe handles. The large probe measured roughly 44 mm × 22 mm at its widest, while the slim probe measured roughly 36 mm × 24 mm.
+The second C holds the probe, and its geometry was driven by the probe models. Before modeling anything, I measured the cross-section of both the probe handles. The large probe measured roughly 44 mm × 22 mm at its widest, while the slim probe measured roughly 36 mm × 24 mm.
 
-The key observation I made was that both handles get wider moving from the cable end toward the head. Instead of designing two separate holders, I took advantage of this and treated the holder almost like a sock or a cup. The cavity tapers from 40 mm wide at the palm side down to 28 mm at the wrist side, so the further the probe is pushed in, the tighter it gets. When Ellie presses the probe against a patient, the force pushes it deeper into the taper, which actually makes the grip stronger rather than weaker.
+The observation I made was that both handles get wider moving from the cable end toward the head. Instead of designing two separate holders, I  treated the holder almost like a sock or a cup. The cavity tapers from 40 mm wide at the palm side down to 28 mm at the wrist side, so the further the probe is pushed in, the tighter it gets. When Ellie presses the probe against a patient, the force pushes it deeper into the taper, which actually makes the grip stronger rather than weaker.
 
 Mid way through designing, I also realized it would be best to leave a gap along the top of the holder. Because the TPU is flexible and the top is left open, the two sides of the holder can be pulled apart to fit the probe in, and once they are let go, the TPU springs back and clamps down on the probe. The holder is also open at the back, so the probe's wire can come straight out from behind.
 
@@ -86,7 +84,7 @@ A lot of the inspiration for this design came from my [needle-nose pliers](/port
 
 I tested the printed holder on the plaster model of Ellie's hand with both probes.
 
-Note: The final design is meant to be held on with the 22 mm silicone strap threaded through the slots in the arm support. The strap is not shown in the photos below (I got the photos after testing). I also did not get a photo with a probe sitting in the holder, so the photos below only show the holder mounted on the hand model.
+Note: The final design is meant to be held on with the 22 mm silicone strap threaded through the slots in the arm support. The strap is not shown in the photos below (I got the photos shown below after testing). I also did not get a photo with a probe sitting in the holder, so the photos below only show the holder mounted on the hand model.
 
 {% include figure image_path="/assets/img/probeholder1.jpeg" alt="Probe holder mounted on the plaster hand model" %}
 
@@ -96,14 +94,14 @@ Overall, the holder fit really well on the arm, and the arm support sat comforta
 
 That being said, Ellie's feedback pointed out a couple improvements that could be made:
 
-- Placement. Even though the holder fits well on the wrist, she would ideally want it to sit further forward on the end of her fist. Having it on the wrist limits her range of motion, while having it on her hand would let her move more freely.
-- Rotation. For future iterations, she would like the probe on top to have two degrees of movement so she can rotate it. However, the rotation should be stiff, so the probe stays where she puts it instead of flopping around.
+- Placement. Even though the holder fits well on the wrist, she mentioned she would ideally want it to sit further forward on the end of her fist. Having it on the wrist limits her range of motion, while having it on her hand would let her move more freely.
+- Rotation. For future iterations, she would like the probe on top to have two degrees of movement so that she can rotate it. However, the rotation should be stiff, so the probe stays where she puts it instead of flopping around.
 
 {% include figure image_path="/assets/img/probeholder3.jpeg" alt="Front view of the holder on the hand model" %}
 
 ## Limitations
 
-If I had more time, these are the changes I would make:
+If I had more time, these are the following changes I would make:
 
 - Move the mount forward. Re-reference the model so the arm support wraps around the end of her fist rather than the wrist, giving her a better range of motion.
 - Add stiff rotation. Replace the fixed bolted joint with a two-axis joint that has some friction built in, so the probe can be angled but still holds its position.
