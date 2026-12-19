@@ -2,7 +2,7 @@
 title: "Generative Design SLS Skateboard Truck"
 excerpt: "An electric longboard truck hanger and motor mount combined into one part using generative design in Fusion, then printed in nylon on a powder bed printer."
 header:
-  teaser: /assets/img/slstruck-print.jpg
+  teaser: /assets/img/slstruck-teaser.jpg
 gallery:
   - image_path: /assets/img/slstruck-setup.png
   - image_path: /assets/img/slstruck-loads.png
