@@ -9,6 +9,7 @@ gallery:
   - image_path: /assets/img/slstruck-alsi10mg.png
   - image_path: /assets/img/slstruck-174ph.png
   - image_path: /assets/img/slstruck-final.png
+  - image_path: /assets/img/slstruck-render.png
   - image_path: /assets/img/slstruck-print.jpg
   - image_path: /assets/img/slstruck-print-hand.jpg
   - image_path: /assets/img/slstruck-name.jpg
@@ -57,7 +58,7 @@ These are the features that other parts touch, so they had to stay exactly the s
 
 ### Obstacle Geometry
 
-These are the spaces that have to stay empty. Without them, Fusion would happily grow material straight through the belt or a wheel.
+These are the spaces that have to stay empty. Without them, Fusion would just grow material straight through the belt or a wheel.
 
 - Both wheels
 - The belt and the drive pulley
@@ -131,7 +132,9 @@ After turning the AlSi10Mg outcome into a regular design, I made a few small adj
 
 {% include figure image_path="/assets/img/slstruck-final.png" alt="Final hanger with motor mount" %}
 
-<!-- TODO: render of the longboard assembly with the generative truck -->
+To see how it all fits together, I put the printed design back into the full truck assembly in Fusion and rendered it on the deck with the wheels, belt, and motor.
+
+{% include figure image_path="/assets/img/slstruck-render.png" alt="Fusion render of the generative truck on the longboard" %}
 
 ## Results
 
@@ -148,9 +151,11 @@ My name is cut into the outside face of the motor mount plate. It printed, but s
 
 To test the part, I took the stock hanger off the rear baseplate of the longboard and swapped in my printed one.
 
-- Pivot and bushings. The pivot dropped straight into the pivot cup, and the bushing seat fit over the kingpin with both bushings, the washer, and the nut. The truck sat snug and did not wobble.
-- Wheels. The bearings slid onto both axle ends. On one wheel, the spacer between the bearings was off center and blocked the axle, so I had to line it back up before the wheel would go on. Since the axle is printed, it has no threads, so the axle nuts could not go on. For the test, I held the wheels on instead.
-- Motor and belt. The motor bolted onto the mounting plate through the four slots. The pulley is wider than the shaft slot, so I mounted the motor first and then put the pulley on from the other side. Sliding the motor along the slots was enough to get the belt tight.
+Firstly, the pivot dropped straight into the pivot cup, and the bushing seat fit over the kingpin with both bushings, the washer, and the nut. The truck sat snug and did not wobble.
+
+Next were the wheels. The bearings slid onto both axle ends, but on one wheel, the spacer between the bearings was off center and blocked the axle. I had to line it back up before the wheel would go on. Since the axle is printed, it also has no threads, so the axle nuts could not go on. For the test, I just held the wheels on instead.
+
+Lastly, I mounted the motor. It bolted onto the mounting plate through the four slots. However, the pulley is wider than the shaft slot, so I had to mount the motor first and then put the pulley on from the other side. Sliding the motor along the slots was enough to get the belt tight.
 
 Overall, nothing rubbed. The belt cleared the struts, both wheels spun freely, and the truck could turn without hitting the baseplate or the motor.
 
@@ -169,39 +174,10 @@ If I printed this again, I would add threads to the ends of the axle so the whee
 
 Although generative design is impressive, there are downsides as well.
 
-- It only knows what I tell it. The part is designed for my seven loads and nothing else. A crash, a pothole, or years of fatigue are not in the study, so the part has no reason to survive them.
-- The setup takes longer than the solve. Most of my time went into building the preserve and obstacle geometry. The actual generation took about 20 minutes.
-- The result still needs a human. The raw outcome had axles that were too thick for the bearings, which I only found by checking it against the assembly.
-- It is tied to how the part is made. These shapes only make sense with powder bed fusion. In metal, that is expensive and slow compared to casting a normal hanger.
+The first downside is that it only designs for what I give it. The part is designed for my seven loads and nothing else. A crash, a pothole, or years of fatigue are not in the study, so the part has no reason to survive them.
 
-## CAD Models
+Another downside is the setup time. Most of my time went into building the preserve and obstacle geometry, while the actual generation only took about 20 minutes.
 
-### AlSi10Mg (printed)
+The outcome also still needed me to check it. The raw shape had axles that were too thick for the bearings, which I only found by checking it against the assembly.
 
-<iframe
-  src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cf90064fa0bdc5a8b5?mode=embed"
-  width="800"
-  height="600"
-  allowfullscreen="true"
-  webkitallowfullscreen="true"
-  mozallowfullscreen="true"
-  frameborder="0">
-
-</iframe>
-
-### 17-4 PH
-
-<iframe
-  src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cfc857abfac74185b8?mode=embed"
-  width="800"
-  height="600"
-  allowfullscreen="true"
-  webkitallowfullscreen="true"
-  mozallowfullscreen="true"
-  frameborder="0">
-
-</iframe>
-
-## Picture Gallery
-
-{% include gallery caption="Generative Design SLS Truck Gallery" %}
+Lastly, these shapes only make sense with powder bed fusion. In metal, that is expensive and slow compared to casting a normal hanger.
