@@ -23,7 +23,7 @@ However, the task came with a few specifications. The part had to be generated f
 
 To understand the project, we must first understand what generative design actually does.
 
-In a normal CAD workflow, I decide the shape and then check if it is strong enough. Generative design flips that around. Instead of drawing the part, I tell Fusion three things:
+In a normal CAD workflow, I decide the shape and then check if it is strong enough. However, in generative design, it's flipped around. Instead of drawing the part, I tell Fusion three things:
 
 - What has to stay (preserve geometry)
 - Where material is not allowed to go (obstacle geometry)
@@ -33,11 +33,11 @@ Fusion then works out the lightest shape that connects everything and still surv
 
 ## Why Powder Bed Fusion?
 
-The shapes that come out of generative design are organic and almost bone-like. They are very hard to machine, which is why generative design is usually paired with powder bed fusion (PBF). In PBF, a laser fuses powder layer by layer, and the loose powder around the part acts as its own support. This means the printer does not care how complex the shape is.
+The shapes that come out of generative design are typically organic and abstract. They are  hard to machine, which is why generative design is usually paired with powder bed fusion (PBF). In PBF, a laser fuses powder layer by layer, and the loose powder around the part acts as its own support. This means the printer does not care how complex the shape is.
 
-This pairing shows up a lot in automotive and aerospace because it allows for part consolidation, which is when several parts are combined into one. A good example is the seat bracket General Motors designed with Autodesk. The original bracket was eight separate pieces welded together. The generative version is a single 3D-printed stainless steel part that is 40% lighter and 20% stronger ([Autodesk](https://www.autodesk.com/customer-stories/general-motors-generative-design)). GE took the same idea even further on its Catalyst turboprop engine, where 855 conventionally made parts were reduced to 12 printed ones ([GE](https://www.ge.com/news/reports/mad-props-3d-printed-airplane-engine-will-run-year/)).
+This pairing shows up a lot in automotive and aerospace because it allows for part consolidation, which is when several parts are combined into one. A good example is the seat bracket General Motors designed with Autodesk. The original bracket was eight separate pieces welded together. The generative version is a single 3D printed stainless steel part that is 40% lighter and 20% stronger ([Autodesk](https://www.autodesk.com/customer-stories/general-motors-generative-design)). Another example is GE, who took the same idea even further on its Catalyst turboprop engine where 855 conventionally made parts were reduced to 12 printed ones ([GE](https://www.ge.com/news/reports/mad-props-3d-printed-airplane-engine-will-run-year/)).
 
-My truck follows the same idea on a much smaller scale. The hanger and the motor mount go from two parts to one.
+My truck follows the same idea but on a much smaller scale. The hanger and the motor mount go from two parts to one.
 
 ## Setting Up the Study
 
@@ -71,7 +71,7 @@ The truck is fixed at the pivot and at the bushing seat, since these are the two
 
 ## Load Cases
 
-The load cases are the most important part of the setup. Fusion only designs for the forces it is given, so if a force is missing, the part will have no material to resist it. For example, if I only applied the rider's weight, the truck would be strong vertically but could fold the first time I leaned into a turn.
+The load cases are the most important part of the setup. Fusion only designs for the forces it is given. This means that if a force is missing, the part will have no material to resist it. For example, if I only applied the rider's weight, the truck would be strong vertically but could fold the first time I leaned into a turn.
 
 To choose my forces, I thought about what a rear truck actually goes through when riding: standing on it, landing on it, turning, and the motor pulling on it. I assumed a 100 kg rider with about 60% of the weight on the rear truck.
 
@@ -116,11 +116,11 @@ Both materials converged after 27 iterations.
 
 What surprised me was how similar the two shapes are. I expected the steel version to be much thinner since steel is a lot stronger. However, the steel outcome only uses about 5% less volume, and because steel is almost three times as dense, it ends up weighing nearly three times as much.
 
-The safety factor explains why. The aluminum outcome sits right at the limit of 2.0, so every strut is doing its job. The steel outcome is at 4.9, which means it is far stronger than it needs to be. My guess is that Fusion hit a minimum strut thickness and could not go any thinner, so the extra strength of steel goes to waste. For these loads, AlSi10Mg is clearly the better choice, and it is the one I printed.
+The safety factor explains why. The aluminum outcome sits right at the limit of 2.0, so every strut is doing its job. The steel outcome is at 4.9, which means it is far stronger than it needs to be. My guess is that Fusion hit a minimum thickness and could not go any thinner, so the extra strength of steel goes to waste. For these loads, AlSi10Mg is clearly the better choice, and it is the one I printed.
 
 ## Final Part
 
-After turning the AlSi10Mg outcome into a regular design, I made a few small changes:
+After turning the AlSi10Mg outcome into a regular design, I made a few small adjustments:
 
 - Cut my name into the outside face of the motor mount plate
 - Trimmed about 0.3 mm off each axle shoulder, since the generated shape was slightly too thick for the washer and inner bearing to slide on
@@ -147,13 +147,12 @@ The part was printed in nylon on the powder bed printer and came out as one soli
 
 ## Critique of Generative Design
 
-Generative design is impressive, but it is not magic.
+Although generative design is impressive, there are downsides as well.
 
 - It only knows what I tell it. The part is designed for my seven loads and nothing else. A crash, a pothole, or years of fatigue are not in the study, so the part has no reason to survive them.
 - The setup takes longer than the solve. Most of my time went into building the preserve and obstacle geometry. The actual generation took about 20 minutes.
 - The result still needs a human. The raw outcome had axles that were too thick for the bearings, which I only found by checking it against the assembly.
 - It is tied to how the part is made. These shapes only make sense with powder bed fusion. In metal, that is expensive and slow compared to casting a normal hanger.
-- The print is not the real thing. My part was sized for aluminum but printed in nylon, so it works for checking shape and fit, not for riding.
 
 ## CAD Models
 
