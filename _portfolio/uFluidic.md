@@ -3,7 +3,7 @@ title: "Microfluidic Pinch Flow Device"
 excerpt: "A resin printed mold for a PDMS microfluidic chip that uses enhanced pinched flow fractionation to sort 53–63 μm and 125–150 μm particles into separate outlets."
 header:
   image: /assets/img/ufluidic-banner.jpg
-  teaser: /assets/img/ufluidic-device-top.jpg
+  teaser: /assets/img/ufluidic-teaser.jpg
 gallery:
   - image_path: /assets/img/ufluidic-cad-iso.png
   - image_path: /assets/img/ufluidic-sketch-dims.png
