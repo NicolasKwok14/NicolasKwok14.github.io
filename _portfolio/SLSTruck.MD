@@ -181,3 +181,35 @@ Another downside is the setup time. Most of my time went into building the prese
 The outcome also still needed me to check it. The raw shape had axles that were too thick for the bearings, which I only found by checking it against the assembly.
 
 Lastly, these shapes only make sense with powder bed fusion. In metal, that is expensive and slow compared to casting a normal hanger.
+
+## CAD Models
+
+### AlSi10Mg (printed)
+
+<iframe
+  src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cf90064fa0bdc5a8b5?mode=embed"
+  width="800"
+  height="600"
+  allowfullscreen="true"
+  webkitallowfullscreen="true"
+  mozallowfullscreen="true"
+  frameborder="0">
+
+</iframe>
+
+### 17-4 PH
+
+<iframe
+  src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cfc857abfac74185b8?mode=embed"
+  width="800"
+  height="600"
+  allowfullscreen="true"
+  webkitallowfullscreen="true"
+  mozallowfullscreen="true"
+  frameborder="0">
+
+</iframe>
+
+## Picture Gallery
+
+{% include gallery caption="Generative Design SLS Truck Gallery" %}
