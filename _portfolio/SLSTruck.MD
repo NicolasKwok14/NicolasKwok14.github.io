@@ -2,7 +2,7 @@
 title: "Generative Design SLS Skateboard Truck"
 excerpt: "An electric longboard truck hanger and motor mount combined into one part using generative design in Fusion, then printed in nylon on a powder bed printer."
 header:
-  teaser: /assets/img/slstruck-teaser.jpg
+  teaser: /assets/img/slstruck-print.jpg
 gallery:
   - image_path: /assets/img/slstruck-setup.png
   - image_path: /assets/img/slstruck-loads.png
@@ -11,6 +11,9 @@ gallery:
   - image_path: /assets/img/slstruck-final.png
   - image_path: /assets/img/slstruck-print.jpg
   - image_path: /assets/img/slstruck-print-hand.jpg
+  - image_path: /assets/img/slstruck-name.jpg
+  - image_path: /assets/img/slstruck-deck.jpg
+  - image_path: /assets/img/slstruck-assembled.jpg
 ---
 
 ## Overview
@@ -137,13 +140,30 @@ The part was printed in nylon on the powder bed printer and came out as one soli
 {% include figure image_path="/assets/img/slstruck-print.jpg" alt="Nylon SLS print of the generative truck" %}
 {% include figure image_path="/assets/img/slstruck-print-hand.jpg" alt="Holding the print to show the motor mount plate and axle" %}
 
-<!-- TODO: write about how it fit on the deck (did the pivot seat in the cup, did the bushings and kingpin fit, did the washers and bearings slide on, did the belt and motor clear) -->
+My name is cut into the outside face of the motor mount plate. It printed, but since the cut is only 0.8 mm deep, the rough powder surface makes the letters a bit hard to read. A deeper cut would show up more clearly.
 
-<!-- TODO: photo of the print on the deck -->
+{% include figure image_path="/assets/img/slstruck-name.jpg" alt="Name cut into the motor mount plate" %}
 
-<!-- TODO: GIF 1, truck turning to show clearance -->
+### Test Fit
 
-<!-- TODO: GIF 2, motor rotating the pulley, belt, and wheel -->
+To test the part, I took the stock hanger off the rear baseplate of the longboard and swapped in my printed one.
+
+- Pivot and bushings. The pivot dropped straight into the pivot cup, and the bushing seat fit over the kingpin with both bushings, the washer, and the nut. The truck sat snug and did not wobble.
+- Wheels. The bearings slid onto both axle ends. On one wheel, the spacer between the bearings was off center and blocked the axle, so I had to line it back up before the wheel would go on. Since the axle is printed, it has no threads, so the axle nuts could not go on. For the test, I held the wheels on instead.
+- Motor and belt. The motor bolted onto the mounting plate through the four slots. The pulley is wider than the shaft slot, so I mounted the motor first and then put the pulley on from the other side. Sliding the motor along the slots was enough to get the belt tight.
+
+Overall, nothing rubbed. The belt cleared the struts, both wheels spun freely, and the truck could turn without hitting the baseplate or the motor.
+
+{% include figure image_path="/assets/img/slstruck-deck.jpg" alt="Generative truck installed on the longboard deck" %}
+{% include figure image_path="/assets/img/slstruck-assembled.jpg" alt="Top view of the truck with the motor, belt, and wheels installed" %}
+
+The first GIF shows the truck turning, and the second shows the wheel turning the belt and motor by hand.
+
+{% include figure image_path="/assets/img/slstruck-turn.gif" alt="Truck turning on the baseplate" %}
+
+{% include figure image_path="/assets/img/slstruck-spin.gif" alt="Wheel turning the belt and motor" %}
+
+If I printed this again, I would add threads to the ends of the axle so the wheels can be locked on like a normal truck.
 
 ## Critique of Generative Design
 
@@ -158,11 +178,29 @@ Although generative design is impressive, there are downsides as well.
 
 ### AlSi10Mg (printed)
 
-<!-- TODO: paste the Fusion embed for "Truck GD Output - AlSi10Mg (printed, grade this)" -->
+<iframe
+  src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cf90064fa0bdc5a8b5?mode=embed"
+  width="800"
+  height="600"
+  allowfullscreen="true"
+  webkitallowfullscreen="true"
+  mozallowfullscreen="true"
+  frameborder="0">
+
+</iframe>
 
 ### 17-4 PH
 
-<!-- TODO: paste the Fusion embed for "Truck GD Output - 17-4 PH (grade this)" -->
+<iframe
+  src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cfc857abfac74185b8?mode=embed"
+  width="800"
+  height="600"
+  allowfullscreen="true"
+  webkitallowfullscreen="true"
+  mozallowfullscreen="true"
+  frameborder="0">
+
+</iframe>
 
 ## Picture Gallery
 
