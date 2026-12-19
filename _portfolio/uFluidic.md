@@ -108,9 +108,10 @@ That leaves about a 1.7 mm empty gap between the two groups. I put the split bet
 1. Model the mold in Fusion. Start from the provided 25 × 75 mm base, keep the channels 3 mm away from the edge, and use 1.0 mm posts for the inlets and outlets.
 2. Print on the Form 4. The bottom of the mold needs to be parallel to the resin vat so the bonding surface comes out flat.
 3. Post process. Wash it for 5 minutes on the build plate and 5 minutes off of it, let it dry upside down for 30 minutes, then do a 60 second surface cure. Don't touch the inside of the mold.
-4. Cast the PDMS. Mix Sylgard 184 at a 10:1 ratio, pour it into the mold, and let it cure.
-5. Bond it to glass. Take the PDMS out of the mold, plasma treat the PDMS and the slide, and press them together.
-6. Test. Hook the inlets and outlets up to the syringe pumps and run the particles through.
+4. Parylene coat. Have the mold coated in parylene so the PDMS cures properly against it.
+5. Cast the PDMS. Mix Sylgard 184 at a 10:1 ratio, pour it into the mold, and let it cure.
+6. Bond it to glass. Take the PDMS out of the mold, plasma treat the PDMS and the slide, and press them together.
+7. Test. Hook the inlets and outlets up to the syringe pumps and run the particles through.
 
 {% include figure image_path="/assets/img/ufluidic-mold.jpg" alt="Resin printed mold" %}
 
@@ -156,6 +157,10 @@ The main reason is resolution. The Form 4 has a 50 μm pixel size and a 25 μm l
 
 The traditional way to make these molds is photolithography, but that needs a cleanroom, masks, and a lot more time. With resin printing, I can change a parameter in Fusion and have a new mold the same day, which makes it a lot easier to iterate.
 
+### Why Parylene?
+
+Before casting, the mold gets coated in parylene. Resin prints still have a small amount of uncured resin on the surface, even after washing and curing, and it stops the PDMS from curing where it touches the mold. This leaves the channels sticky and makes the device hard to peel out. The parylene coats the whole mold in a thin layer that seals the resin off from the PDMS, so the PDMS cures fully and releases cleanly.
+
 ### Scaling Up / Wider Particle Range
 
 Since the model is fully parametric, it can be adjusted for a different set of particles just by changing the particle sizes and letting the outlets move on their own. To sort more than two sizes, more outlets could be added along the enhancing path. The separation could also be pushed further by making the enhancing path even more resistive compared to the sink path.
@@ -175,6 +180,19 @@ If I had more time, these are the changes I would make:
 - Bubbles. Adding rounded corners and a short degassing step before testing would help keep bubbles from getting stuck along the channel walls.
 - Pump rates. The rates I set on the pumps were rounded, so the outlet flows didn't exactly match the calculated values. Setting them to two decimal places would line the outlets up closer to the streamlines.
 - Snake placement. I would test a couple of different distances between the pinch and the snake entrance to see how much it actually affects the separation.
+
+## CAD Model
+
+<iframe
+  src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cf02c5a34f2aedd8b2?mode=embed"
+  width="800"
+  height="600"
+  allowfullscreen="true"
+  webkitallowfullscreen="true"
+  mozallowfullscreen="true"
+  frameborder="0">
+
+</iframe>
 
 ## Picture Gallery
 
