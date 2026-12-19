@@ -3,7 +3,7 @@ title: "Ultrasound Probe Holder"
 excerpt: "A two-part PLA and TPU probe holder modeled top-down from a 3D scan of an ER nurse's arm, press-fitting both a slim and a large ultrasound probe."
 header:
   image: /assets/img/probeholder-banner.jpg
-  teaser: /assets/img/probeholder2.jpeg
+  teaser: /assets/img/probeholder-teaser.jpg
 gallery:
   - image_path: /assets/img/probeholder1.jpeg
   - image_path: /assets/img/probeholder2.jpeg
